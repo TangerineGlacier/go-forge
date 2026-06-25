@@ -1,0 +1,12 @@
+id: github-actions
+name: GitHub Actions
+description: CI workflow for Go projects
+category: feature
+tags:
+  - ci
+  - github-actions
+  - go
+author: go-forge
+files:
+  - src: workflows/ci.yml.tmpl
+    dst: .github/workflows/ci.yml

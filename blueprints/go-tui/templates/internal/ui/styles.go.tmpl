@@ -1,0 +1,25 @@
+package ui
+
+import "github.com/charmbracelet/lipgloss"
+
+var (
+	TitleStyle = lipgloss.NewStyle().
+			Bold(true).
+			Foreground(lipgloss.Color("63")).
+			MarginBottom(1)
+
+	ItemStyle = lipgloss.NewStyle().
+			Foreground(lipgloss.Color("252"))
+
+	SelectedItemStyle = lipgloss.NewStyle().
+				Foreground(lipgloss.Color("229")).
+				Background(lipgloss.Color("57")).
+				PaddingLeft(1).
+				PaddingRight(1)
+
+	HelpStyle = lipgloss.NewStyle().
+			Foreground(lipgloss.Color("241"))
+
+	GoodbyeStyle = lipgloss.NewStyle().
+			Foreground(lipgloss.Color("212"))
+)

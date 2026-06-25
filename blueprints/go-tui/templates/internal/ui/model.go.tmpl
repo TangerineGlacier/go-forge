@@ -1,0 +1,79 @@
+package ui
+
+import (
+	"fmt"
+	"strings"
+
+	"github.com/charmbracelet/bubbles/help"
+	"github.com/charmbracelet/bubbles/key"
+	tea "github.com/charmbracelet/bubbletea"
+)
+
+type Model struct {
+	keys     KeyMap
+	help     help.Model
+	cursor   int
+	items    []string
+	quitting bool
+}
+
+func NewModel() Model {
+	return Model{
+		keys:  DefaultKeyMap(),
+		help:  help.New(),
+		items: []string{"Welcome to {{.ProjectName}}", "Use ↑/↓ to move", "Press q to quit"},
+	}
+}
+
+func (m Model) Init() tea.Cmd {
+	return nil
+}
+
+func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	switch msg := msg.(type) {
+	case tea.KeyMsg:
+		switch {
+		case key.Matches(msg, m.keys.Quit):
+			m.quitting = true
+			return m, tea.Quit
+		case key.Matches(msg, m.keys.Up):
+			if m.cursor > 0 {
+				m.cursor--
+			}
+		case key.Matches(msg, m.keys.Down):
+			if m.cursor < len(m.items)-1 {
+				m.cursor++
+			}
+		case key.Matches(msg, m.keys.Help):
+			m.help.ShowAll = !m.help.ShowAll
+		}
+	}
+	return m, nil
+}
+
+func (m Model) View() string {
+	if m.quitting {
+		return GoodbyeStyle.Render("Goodbye!") + "\n"
+	}
+
+	var b strings.Builder
+	b.WriteString(TitleStyle.Render("{{.ProjectName}}"))
+	b.WriteString("\n\n")
+
+	for i, item := range m.items {
+		style := ItemStyle
+		if i == m.cursor {
+			style = SelectedItemStyle
+		}
+		b.WriteString(style.Render(item))
+		b.WriteString("\n")
+	}
+
+	b.WriteString("\n")
+	b.WriteString(HelpStyle.Render(m.help.View(m.keys)))
+	return b.String()
+}
+
+func (m Model) String() string {
+	return fmt.Sprintf("cursor=%d items=%d", m.cursor, len(m.items))
+}

@@ -1,0 +1,33 @@
+package server
+
+import (
+	"fmt"
+	"net/http"
+	"time"
+
+	"{{.ModulePath}}/internal/views"
+
+	"github.com/a-h/templ"
+)
+
+type Server struct {
+	mux *http.ServeMux
+}
+
+func New() *Server {
+	mux := http.NewServeMux()
+
+	mux.Handle("/", templ.Handler(views.Index()))
+	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+	mux.HandleFunc("/api/time", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		_, _ = w.Write([]byte("Server time: " + time.Now().Format(time.RFC1123)))
+	})
+
+	return &Server{mux: mux}
+}
+
+func (s *Server) Start(addr string) error {
+	fmt.Printf("{{.ProjectName}} listening on %s\n", addr)
+	return http.ListenAndServe(addr, s.mux)
+}

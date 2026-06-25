@@ -1,0 +1,37 @@
+import { useEffect, useState } from "react";
+
+type HealthResponse = {
+  status: string;
+  project: string;
+  year: string;
+};
+
+export default function App() {
+  const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [error, setError] = useState<string>("");
+
+  useEffect(() => {
+    fetch("/api/health")
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("API request failed");
+        }
+        return res.json();
+      })
+      .then((data: HealthResponse) => setHealth(data))
+      .catch((err: Error) => setError(err.message));
+  }, []);
+
+  return (
+    <main className="app">
+      <h1>{{.ProjectName}}</h1>
+      <p>Go API + Vite React scaffold generated in {{.Year}}.</p>
+      {health && (
+        <p>
+          API status: <strong>{health.status}</strong>
+        </p>
+      )}
+      {error && <p className="error">Error: {error}</p>}
+    </main>
+  );
+}

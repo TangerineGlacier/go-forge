@@ -1,0 +1,25 @@
+id: go-library
+name: "Go Library"
+description: Importable Go library with example usage
+category: library
+tags:
+  - library
+  - go
+author: go-forge
+variables:
+  - name: module_path
+    prompt: Go module path
+    default: github.com/username/mylib
+files:
+  - src: pkg/project/project.go.tmpl
+    dst: "pkg/{{ snakeCase .ProjectName }}/{{ snakeCase .ProjectName }}.go"
+  - src: examples/basic/main.go.tmpl
+    dst: examples/basic/main.go
+  - src: doc.go.tmpl
+    dst: doc.go
+  - src: go.mod.tmpl
+    dst: go.mod
+  - src: README.md.tmpl
+    dst: README.md
+  - src: LICENSE.tmpl
+    dst: LICENSE

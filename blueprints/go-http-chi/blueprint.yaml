@@ -1,0 +1,26 @@
+id: go-http-chi
+name: "Go HTTP · Chi"
+description: HTTP API server using chi router
+category: http
+tags:
+  - http
+  - api
+  - chi
+author: go-forge
+variables:
+  - name: module_path
+    prompt: Go module path
+    default: github.com/username/myapp
+files:
+  - src: main.go.tmpl
+    dst: main.go
+  - src: internal/server/server.go.tmpl
+    dst: internal/server/server.go
+  - src: internal/routes/routes.go.tmpl
+    dst: internal/routes/routes.go
+  - src: go.mod.tmpl
+    dst: go.mod
+  - src: Makefile.tmpl
+    dst: Makefile
+  - src: README.md.tmpl
+    dst: README.md

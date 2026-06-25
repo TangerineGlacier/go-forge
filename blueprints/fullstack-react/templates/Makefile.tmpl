@@ -1,0 +1,16 @@
+.PHONY: run-api run-web build-api test tidy
+
+run-api:
+	go run .
+
+run-web:
+	cd web && npm run dev
+
+build-api:
+	go build -o bin/{{.ProjectName}} .
+
+test:
+	go test ./...
+
+tidy:
+	go mod tidy

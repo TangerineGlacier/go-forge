@@ -1,0 +1,12 @@
+id: db-sqlite
+name: SQLite
+description: SQLite database/sql connection and health checks
+category: feature
+tags:
+  - database
+  - sqlite
+  - sql
+author: go-forge
+files:
+  - src: internal/database/sqlite.go.tmpl
+    dst: internal/database/sqlite.go

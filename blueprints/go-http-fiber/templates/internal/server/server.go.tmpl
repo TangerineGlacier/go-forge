@@ -1,0 +1,25 @@
+package server
+
+import (
+	"fmt"
+
+	"{{.ModulePath}}/internal/routes"
+
+	"github.com/gofiber/fiber/v2"
+)
+
+type Server struct {
+	app *fiber.App
+}
+
+func New() *Server {
+	app := fiber.New()
+	routes.RegisterRoutes(app)
+	return &Server{app: app}
+}
+
+func (s *Server) Start(addr string) error {
+	fmt.Printf("{{.ProjectName}} listening on %s\n", addr)
+	return s.app.Listen(addr)
+}
+

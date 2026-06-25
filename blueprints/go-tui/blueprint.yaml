@@ -1,0 +1,30 @@
+id: go-tui
+name: "Go TUI App"
+description: Terminal UI application using Bubble Tea
+category: tui
+tags:
+  - tui
+  - bubbletea
+author: go-forge
+compatible_features:
+  - docker
+  - github-actions
+variables:
+  - name: module_path
+    prompt: Go module path
+    default: github.com/username/myapp
+files:
+  - src: main.go.tmpl
+    dst: main.go
+  - src: internal/ui/model.go.tmpl
+    dst: internal/ui/model.go
+  - src: internal/ui/keys.go.tmpl
+    dst: internal/ui/keys.go
+  - src: internal/ui/styles.go.tmpl
+    dst: internal/ui/styles.go
+  - src: go.mod.tmpl
+    dst: go.mod
+  - src: Makefile.tmpl
+    dst: Makefile
+  - src: README.md.tmpl
+    dst: README.md

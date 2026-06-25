@@ -1,0 +1,14 @@
+package routes
+
+import "github.com/gofiber/fiber/v2"
+
+func RegisterRoutes(r fiber.Router) {
+	r.Get("/health", healthHandler)
+}
+
+func healthHandler(c *fiber.Ctx) error {
+	return c.Status(fiber.StatusOK).JSON(fiber.Map{
+		"status": "ok",
+	})
+}
+

@@ -1,0 +1,33 @@
+id: fullstack-react
+name: "Go API + Vite React"
+description: Fullstack starter with Go API backend and React frontend powered by Vite
+category: fullstack
+tags:
+  - fullstack
+  - go
+  - react
+  - vite
+author: go-forge
+variables:
+  - name: module_path
+    prompt: Go module path
+    default: github.com/username/myapp
+files:
+  - src: main.go.tmpl
+    dst: main.go
+  - src: internal/api/api.go.tmpl
+    dst: internal/api/api.go
+  - src: web/package.json.tmpl
+    dst: web/package.json
+  - src: web/vite.config.ts.tmpl
+    dst: web/vite.config.ts
+  - src: web/src/App.tsx.tmpl
+    dst: web/src/App.tsx
+  - src: web/src/main.tsx.tmpl
+    dst: web/src/main.tsx
+  - src: go.mod.tmpl
+    dst: go.mod
+  - src: Makefile.tmpl
+    dst: Makefile
+  - src: README.md.tmpl
+    dst: README.md

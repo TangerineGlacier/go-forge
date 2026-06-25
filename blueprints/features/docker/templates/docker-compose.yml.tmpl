@@ -1,0 +1,72 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: {{.ProjectName}}:local
+    container_name: {{.ProjectName}}-app
+    ports:
+      - "8080:8080"
+{{if hasFeature .Features "db-postgres"}}
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/{{.ProjectName}}?sslmode=disable
+    depends_on:
+      - postgres
+{{end}}
+{{if hasFeature .Features "db-mysql"}}
+    environment:
+      MYSQL_DSN: root:root@tcp(mysql:3306)/{{.ProjectName}}?parseTime=true
+    depends_on:
+      - mysql
+{{end}}
+{{if hasFeature .Features "db-mongo"}}
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+    depends_on:
+      - mongo
+{{end}}
+{{if hasFeature .Features "db-redis"}}
+    environment:
+      REDIS_ADDR: redis:6379
+    depends_on:
+      - redis
+{{end}}
+
+{{if hasFeature .Features "db-postgres"}}
+  postgres:
+    image: postgres:16-alpine
+    container_name: {{.ProjectName}}-postgres
+    environment:
+      POSTGRES_DB: {{.ProjectName}}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+{{end}}
+
+{{if hasFeature .Features "db-mysql"}}
+  mysql:
+    image: mysql:8.4
+    container_name: {{.ProjectName}}-mysql
+    environment:
+      MYSQL_DATABASE: {{.ProjectName}}
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+{{end}}
+
+{{if hasFeature .Features "db-mongo"}}
+  mongo:
+    image: mongo:8
+    container_name: {{.ProjectName}}-mongo
+    ports:
+      - "27017:27017"
+{{end}}
+
+{{if hasFeature .Features "db-redis"}}
+  redis:
+    image: redis:7-alpine
+    container_name: {{.ProjectName}}-redis
+    ports:
+      - "6379:6379"
+{{end}}

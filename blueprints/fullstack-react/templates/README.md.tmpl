@@ -1,0 +1,32 @@
+# {{.ProjectName}}
+
+Fullstack starter scaffolded with [go-forge](https://github.com/TangerineGlacier/go-forge): Go API backend + Vite React frontend.
+
+## Module
+
+`{{.ModulePath}}`
+
+## Run the backend API (`:8080`)
+
+```bash
+go mod tidy
+make run-api
+```
+
+## Run the frontend (Vite)
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Vite should run on `:5173` and proxy `/api/*` requests to `http://localhost:8080`.
+
+## API
+
+- `GET /api/health` returns JSON health data.
+
+---
+
+Generated in {{.Year}} by go-forge.

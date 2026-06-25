@@ -1,0 +1,23 @@
+package api
+
+import (
+	"encoding/json"
+	"net/http"
+)
+
+type healthResponse struct {
+	Status  string `json:"status"`
+	Project string `json:"project"`
+	Year    string `json:"year"`
+}
+
+func RegisterRoutes(mux *http.ServeMux) {
+	mux.HandleFunc("/api/health", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(healthResponse{
+			Status:  "ok",
+			Project: "{{.ProjectName}}",
+			Year:    "{{.Year}}",
+		})
+	})
+}

@@ -1,0 +1,12 @@
+id: db-redis
+name: Redis
+description: Redis client connection and health checks
+category: feature
+tags:
+  - database
+  - redis
+  - cache
+author: go-forge
+files:
+  - src: internal/database/redis.go.tmpl
+    dst: internal/database/redis.go

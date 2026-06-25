@@ -1,0 +1,12 @@
+id: db-mysql
+name: MySQL
+description: MySQL database/sql connection and health checks
+category: feature
+tags:
+  - database
+  - mysql
+  - sql
+author: go-forge
+files:
+  - src: internal/database/mysql.go.tmpl
+    dst: internal/database/mysql.go

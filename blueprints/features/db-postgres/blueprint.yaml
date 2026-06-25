@@ -1,0 +1,12 @@
+id: db-postgres
+name: PostgreSQL (pgx)
+description: PostgreSQL connection pool and health checks with pgx
+category: feature
+tags:
+  - database
+  - postgres
+  - pgx
+author: go-forge
+files:
+  - src: internal/database/postgres.go.tmpl
+    dst: internal/database/postgres.go

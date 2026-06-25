@@ -1,0 +1,36 @@
+package database
+
+import (
+	"context"
+	"time"
+
+	"github.com/redis/go-redis/v9"
+)
+
+type Redis struct {
+	Client *redis.Client
+}
+
+func NewRedis(ctx context.Context, addr string) (*Redis, error) {
+	client := redis.NewClient(&redis.Options{
+		Addr:         addr,
+		DialTimeout:  5 * time.Second,
+		ReadTimeout:  3 * time.Second,
+		WriteTimeout: 3 * time.Second,
+	})
+
+	if err := client.Ping(ctx).Err(); err != nil {
+		_ = client.Close()
+		return nil, err
+	}
+
+	return &Redis{Client: client}, nil
+}
+
+func (r *Redis) HealthCheck(ctx context.Context) error {
+	return r.Client.Ping(ctx).Err()
+}
+
+func (r *Redis) Close() error {
+	return r.Client.Close()
+}

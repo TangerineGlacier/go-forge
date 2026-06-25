@@ -1,0 +1,25 @@
+package server
+
+import (
+	"fmt"
+
+	"{{.ModulePath}}/internal/routes"
+
+	"github.com/labstack/echo/v4"
+)
+
+type Server struct {
+	app *echo.Echo
+}
+
+func New() *Server {
+	app := echo.New()
+	routes.RegisterRoutes(app)
+	return &Server{app: app}
+}
+
+func (s *Server) Start(addr string) error {
+	fmt.Printf("{{.ProjectName}} listening on %s\n", addr)
+	return s.app.Start(addr)
+}
+

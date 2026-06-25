@@ -1,0 +1,33 @@
+# {{.ProjectName}}
+
+Fullstack Go app scaffolded with [go-forge](https://github.com/TangerineGlacier/go-forge), using templ and HTMX.
+
+## Module
+
+`{{.ModulePath}}`
+
+## Quick Start
+
+```bash
+go mod tidy
+go install github.com/a-h/templ/cmd/templ@latest
+templ generate
+make run
+```
+
+The server listens on `:8080` by default.
+
+## HTMX Setup
+
+Download `htmx.min.js` and place it at `static/htmx.min.js`:
+
+```bash
+mkdir -p static
+curl -L https://unpkg.com/htmx.org/dist/htmx.min.js -o static/htmx.min.js
+```
+
+Open [http://localhost:8080](http://localhost:8080) and click "Load server time" to trigger an HTMX request.
+
+---
+
+Generated in {{.Year}} by go-forge.

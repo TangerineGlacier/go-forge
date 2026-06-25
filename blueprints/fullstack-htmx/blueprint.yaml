@@ -1,0 +1,27 @@
+id: fullstack-htmx
+name: "Go + Templ + HTMX"
+description: Fullstack Go web app using templ templates and HTMX
+category: fullstack
+tags:
+  - fullstack
+  - go
+  - templ
+  - htmx
+author: go-forge
+variables:
+  - name: module_path
+    prompt: Go module path
+    default: github.com/username/myapp
+files:
+  - src: main.go.tmpl
+    dst: main.go
+  - src: internal/server/server.go.tmpl
+    dst: internal/server/server.go
+  - src: internal/views/index.templ
+    dst: internal/views/index.templ
+  - src: go.mod.tmpl
+    dst: go.mod
+  - src: Makefile.tmpl
+    dst: Makefile
+  - src: README.md.tmpl
+    dst: README.md

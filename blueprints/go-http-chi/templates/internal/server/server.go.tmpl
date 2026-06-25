@@ -1,0 +1,25 @@
+package server
+
+import (
+	"fmt"
+	"net/http"
+
+	"{{.ModulePath}}/internal/routes"
+
+	"github.com/go-chi/chi/v5"
+)
+
+type Server struct {
+	router *chi.Mux
+}
+
+func New() *Server {
+	r := chi.NewRouter()
+	routes.RegisterRoutes(r)
+	return &Server{router: r}
+}
+
+func (s *Server) Start(addr string) error {
+	fmt.Printf("{{.ProjectName}} listening on %s\n", addr)
+	return http.ListenAndServe(addr, s.router)
+}

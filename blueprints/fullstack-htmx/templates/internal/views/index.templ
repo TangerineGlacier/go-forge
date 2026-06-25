@@ -1,0 +1,23 @@
+package views
+
+templ Index() {
+	<!doctype html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8" />
+			<meta name="viewport" content="width=device-width, initial-scale=1" />
+			<title>{{.ProjectName}}</title>
+			<script src="/static/htmx.min.js"></script>
+		</head>
+		<body>
+			<main>
+				<h1>{{.ProjectName}}</h1>
+				<p>Go + templ + HTMX starter ({{.Year}}).</p>
+				<button hx-get="/api/time" hx-target="#result" hx-swap="innerHTML">
+					Load server time
+				</button>
+				<p id="result">Click the button to fetch data from the server.</p>
+			</main>
+		</body>
+	</html>
+}

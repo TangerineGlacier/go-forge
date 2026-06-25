@@ -1,0 +1,26 @@
+package server
+
+import (
+	"fmt"
+	"net/http"
+
+	"{{.ModulePath}}/internal/routes"
+
+	"github.com/gin-gonic/gin"
+)
+
+type Server struct {
+	router *gin.Engine
+}
+
+func New() *Server {
+	r := gin.New()
+	routes.RegisterRoutes(r)
+	return &Server{router: r}
+}
+
+func (s *Server) Start(addr string) error {
+	fmt.Printf("{{.ProjectName}} listening on %s\n", addr)
+	return http.ListenAndServe(addr, s.router)
+}
+

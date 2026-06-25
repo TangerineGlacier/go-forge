@@ -1,0 +1,11 @@
+package main
+
+import (
+	"fmt"
+
+	"{{.ModulePath}}/pkg/{{ snakeCase .ProjectName }}"
+)
+
+func main() {
+	fmt.Println({{ snakeCase .ProjectName }}.Message())
+}

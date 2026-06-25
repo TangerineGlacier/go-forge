@@ -1,0 +1,25 @@
+id: go-cli
+name: "Go CLI · Cobra"
+description: CLI starter application using Cobra
+category: cli
+tags:
+  - cli
+  - cobra
+author: go-forge
+variables:
+  - name: module_path
+    prompt: Go module path
+    default: github.com/username/mycli
+files:
+  - src: main.go.tmpl
+    dst: main.go
+  - src: cmd/root.go.tmpl
+    dst: cmd/root.go
+  - src: cmd/version.go.tmpl
+    dst: cmd/version.go
+  - src: go.mod.tmpl
+    dst: go.mod
+  - src: Makefile.tmpl
+    dst: Makefile
+  - src: README.md.tmpl
+    dst: README.md

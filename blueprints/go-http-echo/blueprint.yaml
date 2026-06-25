@@ -1,0 +1,27 @@
+id: go-http-echo
+name: "Go HTTP · Echo"
+description: HTTP API server using Echo framework
+category: http
+tags:
+  - http
+  - api
+  - echo
+author: go-forge
+variables:
+  - name: module_path
+    prompt: Go module path
+    default: github.com/username/myapp
+files:
+  - src: main.go.tmpl
+    dst: main.go
+  - src: internal/server/server.go.tmpl
+    dst: internal/server/server.go
+  - src: internal/routes/routes.go.tmpl
+    dst: internal/routes/routes.go
+  - src: go.mod.tmpl
+    dst: go.mod
+  - src: Makefile.tmpl
+    dst: Makefile
+  - src: README.md.tmpl
+    dst: README.md
+

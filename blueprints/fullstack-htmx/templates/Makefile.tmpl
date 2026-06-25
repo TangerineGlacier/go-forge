@@ -1,0 +1,16 @@
+.PHONY: run build test tidy templ
+
+run:
+	go run .
+
+build:
+	go build -o bin/{{.ProjectName}} .
+
+test:
+	go test ./...
+
+tidy:
+	go mod tidy
+
+templ:
+	templ generate

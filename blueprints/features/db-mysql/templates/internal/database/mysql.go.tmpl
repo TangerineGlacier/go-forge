@@ -1,0 +1,41 @@
+package database
+
+import (
+	"context"
+	"database/sql"
+	"time"
+
+	_ "github.com/go-sql-driver/mysql"
+)
+
+type MySQL struct {
+	DB *sql.DB
+}
+
+func NewMySQL(dsn string) (*MySQL, error) {
+	db, err := sql.Open("mysql", dsn)
+	if err != nil {
+		return nil, err
+	}
+
+	db.SetConnMaxLifetime(30 * time.Minute)
+	db.SetMaxOpenConns(25)
+	db.SetMaxIdleConns(25)
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if err := db.PingContext(ctx); err != nil {
+		_ = db.Close()
+		return nil, err
+	}
+
+	return &MySQL{DB: db}, nil
+}
+
+func (m *MySQL) HealthCheck(ctx context.Context) error {
+	return m.DB.PingContext(ctx)
+}
+
+func (m *MySQL) Close() error {
+	return m.DB.Close()
+}

@@ -1,0 +1,12 @@
+id: websocket
+name: WebSocket Echo
+description: WebSocket echo handler using nhooyr.io/websocket
+category: feature
+tags:
+  - websocket
+  - realtime
+  - http
+author: go-forge
+files:
+  - src: internal/ws/ws.go.tmpl
+    dst: internal/ws/ws.go

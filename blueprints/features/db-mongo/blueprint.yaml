@@ -1,0 +1,12 @@
+id: db-mongo
+name: MongoDB
+description: MongoDB client connection and health checks
+category: feature
+tags:
+  - database
+  - mongodb
+  - nosql
+author: go-forge
+files:
+  - src: internal/database/mongo.go.tmpl
+    dst: internal/database/mongo.go

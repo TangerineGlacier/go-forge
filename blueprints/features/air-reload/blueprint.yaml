@@ -1,0 +1,12 @@
+id: air-reload
+name: Air Live Reload
+description: Live reload configuration for Go main.go projects
+category: feature
+tags:
+  - air
+  - reload
+  - development
+author: go-forge
+files:
+  - src: airtoml.tmpl
+    dst: .air.toml

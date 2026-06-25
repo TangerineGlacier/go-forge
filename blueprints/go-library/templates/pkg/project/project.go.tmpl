@@ -1,0 +1,8 @@
+package {{ snakeCase .ProjectName }}
+
+import "fmt"
+
+// Message returns a reusable message from the library package.
+func Message() string {
+	return fmt.Sprintf("hello from {{ snakeCase .ProjectName }}")
+}
